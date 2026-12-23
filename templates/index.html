@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Book Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>📚 Library Book Tracker</h1>
+        <p>Manage your library books easily</p>
+    </header>
+
+    <main class="container">
+
+        <section class="dashboard">
+            <div class="card">
+                <h3>Total Books</h3>
+                <h2 id="totalBooks">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Available Books</h3>
+                <h2 id="availableBooks">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Issued Books</h3>
+                <h2 id="issuedBooks">0</h2>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Add New Book</h2>
+
+            <form id="bookForm">
+                <input type="text" id="title" placeholder="Enter book title" required>
+
+                <input type="text" id="author" placeholder="Enter author name" required>
+
+                <button type="submit">Add Book</button>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <h2>Book Collection</h2>
+
+            <div class="controls">
+                <input type="text" id="searchInput" placeholder="Search by book title...">
+
+                <select id="filterSelect">
+                    <option value="all">All Books</option>
+                    <option value="available">Available Books</option>
+                    <option value="issued">Issued Books</option>
+                </select>
+            </div>
+
+            <div id="bookList" class="book-list"></div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
